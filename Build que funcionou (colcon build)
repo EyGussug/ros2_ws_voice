@@ -1,0 +1,10 @@
+Build que funcionou
+
+cd ~/ros2_ws_voice
+rm -rf build install log
+deactivate 2>/dev/null || true
+source /opt/ros/humble/setup.bash
+
+# ignora ~/.local/python... durante o build
+PYTHONNOUSERSITE=1 colcon build --packages-select rasa_bridge stt_whisper tts_espeak_cli
+
